@@ -1,6 +1,5 @@
 package ec.cat.bl_product_service.product.domain;
 
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
