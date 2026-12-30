@@ -1,4 +1,4 @@
-package ec.cat.bl_product_service.product.domain;
+package ec.cat.bl_product_service.product.application;
 
 public enum RegistrationResult {
     CREATED,
