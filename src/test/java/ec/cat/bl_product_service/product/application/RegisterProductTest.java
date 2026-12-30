@@ -1,7 +1,6 @@
 package ec.cat.bl_product_service.product.application;
 
 import ec.cat.bl_product_service.product.domain.*;
-import org.antlr.v4.runtime.Lexer;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
