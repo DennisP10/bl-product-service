@@ -26,3 +26,6 @@ spring:
       path: /h2-console
       settings:
         web-allow-others: false
+
+app:
+  delay-ms: 0
