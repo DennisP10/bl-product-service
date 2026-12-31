@@ -27,10 +27,15 @@ class RegisterProductTest {
         public void save(Product product) {
             saved.put(product.id(), product);
         }
+
+        @Override
+        public void delete(ProductId id) {
+            saved.remove(id);
+        }
     }
 
     @Test
-    void createsProductWhenIdDoesNotExist() throws ProductConflictException {
+    void createsProductWhenIdDoesNotExist() throws ProductConflictException{
         FakeCatalog catalog = new FakeCatalog();
         RegisterProduct register = new RegisterProduct(catalog);
 
@@ -97,4 +102,5 @@ class RegisterProductTest {
 
         assertThat(catalog.findById(mouse.id())).contains(mouse);
     }
+
 }

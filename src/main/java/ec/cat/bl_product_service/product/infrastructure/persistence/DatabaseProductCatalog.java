@@ -24,6 +24,11 @@ public class DatabaseProductCatalog implements ProductCatalog {
         repository.save(toEntity(product));
     }
 
+    @Override
+    public void delete(ProductId id){
+        repository.deleteById(id.value());
+    }
+
     private ProductEntity toEntity(Product product) {
         return new ProductEntity(
                 product.id().value(),

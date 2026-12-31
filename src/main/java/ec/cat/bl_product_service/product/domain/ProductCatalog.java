@@ -6,4 +6,6 @@ public interface ProductCatalog {
     Optional<Product> findById(ProductId id);
 
     void save(Product product);
+
+    void delete(ProductId id);
 }
