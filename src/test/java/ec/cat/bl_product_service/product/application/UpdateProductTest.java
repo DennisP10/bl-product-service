@@ -26,7 +26,7 @@ class UpdateProductTest {
                 new Name("Mouses"),
                 new Description("Mouse alámbrico"),
                 new Price(new BigDecimal("15")),
-                new Stock(5)
+                new Stock(8)
         );
         catalog.save(mouse);
 
@@ -52,7 +52,7 @@ class UpdateProductTest {
                 new Name("Mouse"),
                 new Description("Mouse inalámbrico"),
                 new Price(new BigDecimal("10")),
-                new Stock(8)
+                new Stock(5)
         );
 
         catalog.save(mouse);

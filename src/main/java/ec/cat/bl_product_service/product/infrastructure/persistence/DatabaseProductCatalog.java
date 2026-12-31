@@ -3,6 +3,7 @@ package ec.cat.bl_product_service.product.infrastructure.persistence;
 import ec.cat.bl_product_service.product.domain.*;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -27,6 +28,13 @@ public class DatabaseProductCatalog implements ProductCatalog {
     @Override
     public void delete(ProductId id){
         repository.deleteById(id.value());
+    }
+
+    @Override
+    public List<Product> findAll(){
+        return repository.findAll().stream()
+                .map(this::toProduct)
+                .toList();
     }
 
     private ProductEntity toEntity(Product product) {

@@ -1,5 +1,6 @@
 package ec.cat.bl_product_service.product.domain;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface ProductCatalog {
@@ -8,4 +9,6 @@ public interface ProductCatalog {
     void save(Product product);
 
     void delete(ProductId id);
+
+    List<Product> findAll();
 }
