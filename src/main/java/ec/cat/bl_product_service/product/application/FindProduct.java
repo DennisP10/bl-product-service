@@ -1,8 +1,11 @@
 package ec.cat.bl_product_service.product.application;
 
 import ec.cat.bl_product_service.product.domain.*;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+
+@Service
 
 public class FindProduct {
 

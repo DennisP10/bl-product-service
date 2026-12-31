@@ -3,6 +3,10 @@ package ec.cat.bl_product_service.product.application;
 import ec.cat.bl_product_service.product.domain.ProductCatalog;
 import ec.cat.bl_product_service.product.domain.ProductId;
 import ec.cat.bl_product_service.product.domain.ProductNotFoundException;
+import org.springframework.stereotype.Service;
+
+
+@Service
 
 public class DeleteProduct {
 
