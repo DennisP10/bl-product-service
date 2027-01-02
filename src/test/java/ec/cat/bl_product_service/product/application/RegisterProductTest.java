@@ -4,9 +4,6 @@ import ec.cat.bl_product_service.product.domain.*;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -14,23 +11,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class RegisterProductTest {
 
-    static class FakeCatalog implements ProductCatalog {
-
-        Map<ProductId, Product> saved = new HashMap<>();
-
-        @Override
-        public Optional<Product> findById(ProductId id) {
-            return Optional.ofNullable(saved.get(id));
-        }
-
-        @Override
-        public void save(Product product) {
-            saved.put(product.id(), product);
-        }
-    }
-
     @Test
-    void createsProductWhenIdDoesNotExist() throws ProductConflictException {
+    void createsProductWhenIdDoesNotExist() throws ProductConflictException{
         FakeCatalog catalog = new FakeCatalog();
         RegisterProduct register = new RegisterProduct(catalog);
 
@@ -97,4 +79,5 @@ class RegisterProductTest {
 
         assertThat(catalog.findById(mouse.id())).contains(mouse);
     }
+
 }

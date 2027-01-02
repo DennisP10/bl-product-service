@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.Instant;
 
@@ -36,6 +37,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadableBody(HttpMessageNotReadableException exception, HttpServletRequest request){
         return respond(HttpStatus.BAD_REQUEST, "El cuerpo de la petición no es un producto válido", request);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleIdThatIsNotUuid(MethodArgumentTypeMismatchException exception, HttpServletRequest request){
+        return respond(HttpStatus.NOT_FOUND, "No existe un producto con ese id", request);
     }
 
     private ResponseEntity<ErrorResponse> respond(HttpStatus status, String message, HttpServletRequest request){
