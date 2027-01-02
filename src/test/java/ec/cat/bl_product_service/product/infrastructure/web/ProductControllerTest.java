@@ -64,4 +64,48 @@ class ProductControllerTest {
         http.perform(get(URL))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void respondsOkWhenSameProductIsCreatedTwice() throws Exception {
+        http.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content(MOUSE));
+
+        http.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content(MOUSE))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void respondsConflictWhenIdExistsWithOtherData() throws Exception {
+        http.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content(MOUSE));
+
+        String otherPrice = MOUSE.replace("\"precio\": 10", "\"precio\": 15");
+
+        http.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content(otherPrice))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void updatesProduct() throws Exception {
+        http.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content(MOUSE));
+
+        String otherStock = MOUSE.replace("\"stock\": 5", "\"stock\": 8");
+
+        http.perform(put(URL).contentType(MediaType.APPLICATION_JSON).content(otherStock))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.stock").value(8));
+    }
+
+    @Test
+    void respondsNotFoundWhenIdIsNotUuid() throws Exception {
+        http.perform(get("/products/abc"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("No existe un producto con ese id"));
+    }
+
+    @Test
+    void rejectsStockWithDecimals() throws Exception {
+        String decimalStock = MOUSE.replace("\"stock\": 5", "\"stock\": 2.5");
+
+        http.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content(decimalStock))
+                .andExpect(status().isBadRequest());
+    }
 }
